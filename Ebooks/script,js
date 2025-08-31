@@ -1,0 +1,193 @@
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Header background on scroll
+window.addEventListener('scroll', () => {
+    const header = document.querySelector('.header');
+    if (window.scrollY > 100) {
+        header.style.background = 'rgba(0, 0, 0, 0.98)';
+    } else {
+        header.style.background = 'rgba(0, 0, 0, 0.95)';
+    }
+});
+
+// Buy ebook function
+function buyEbook(ebookId) {
+    // Simulate purchase process
+    const ebook = ebookId === 1 ? 'Guia Front-End - Parte 1' : 'Guia Front-End - Parte 2';
+    const price = ebookId === 1 ? 'R$ 47,00' : 'R$ 67,00';
+    
+    // Show loading state
+    const button = event.target;
+    const originalText = button.textContent;
+    button.textContent = 'Processando...';
+    button.disabled = true;
+    
+    // Simulate API call
+    setTimeout(() => {
+        alert(`Redirecionando para o pagamento do ${ebook} - ${price}\n\nEm breve você receberá o link de download por email!`);
+        button.textContent = originalText;
+        button.disabled = false;
+        
+        // In a real application, redirect to payment gateway
+        // window.location.href = `https://payment-gateway.com/checkout?product=${ebookId}`;
+    }, 2000);
+}
+
+// Buy bundle function
+function buyBundle() {
+    const button = event.target;
+    const originalText = button.textContent;
+    button.textContent = 'Processando...';
+    button.disabled = true;
+    
+    setTimeout(() => {
+        alert('Redirecionando para o pagamento do Combo Completo - R$ 97,00\n\nVocê economizou R$ 30,00! Em breve receberá os links de download por email.');
+        button.textContent = originalText;
+        button.disabled = false;
+        
+        // In a real application, redirect to payment gateway
+        // window.location.href = 'https://payment-gateway.com/checkout?product=bundle';
+    }, 2000);
+}
+
+// Notify me function for upcoming ebook
+function notifyMe() {
+    const email = prompt('Digite seu email para ser notificado quando o Ebook Parte 2 estiver disponível:');
+    
+    if (email && validateEmail(email)) {
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = 'Cadastrando...';
+        button.disabled = true;
+        
+        setTimeout(() => {
+            alert(`Obrigado! Você será notificado em ${email} quando o Guia Front-End - Parte 2 estiver disponível.`);
+            button.textContent = '✓ Notificação Ativada';
+            button.style.background = '#10b981';
+            button.style.borderColor = '#10b981';
+            button.style.color = 'white';
+        }, 1500);
+    } else if (email) {
+        alert('Por favor, digite um email válido.');
+    }
+}
+
+// Email validation
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Animate elements on scroll
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe elements for animation
+document.addEventListener('DOMContentLoaded', () => {
+    const animateElements = document.querySelectorAll('.motivation-card, .ebook-card, .testimonial-card');
+    
+    animateElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+});
+
+// Add sparkle effect to buttons
+function addSparkleEffect(button) {
+    button.addEventListener('mouseenter', () => {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.style.position = 'absolute';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.animation = 'sparkle 1s ease-out forwards';
+        sparkle.style.left = Math.random() * button.offsetWidth + 'px';
+        sparkle.style.top = Math.random() * button.offsetHeight + 'px';
+        
+        button.style.position = 'relative';
+        button.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 1000);
+    });
+}
+
+// Add sparkle effect to CTA buttons
+document.addEventListener('DOMContentLoaded', () => {
+    const ctaButtons = document.querySelectorAll('.buy-btn, .bundle-btn, .cta-primary, .cta-secondary');
+    ctaButtons.forEach(addSparkleEffect);
+});
+
+// Add CSS for sparkle animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes sparkle {
+        0% {
+            opacity: 1;
+            transform: scale(0) rotate(0deg);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1) rotate(180deg);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(0) rotate(360deg);
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Track user engagement
+let engagementScore = 0;
+
+// Track scroll depth
+let maxScroll = 0;
+window.addEventListener('scroll', () => {
+    const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    if (scrollPercent > maxScroll) {
+        maxScroll = scrollPercent;
+        if (maxScroll > 25 && engagementScore < 1) engagementScore = 1;
+        if (maxScroll > 50 && engagementScore < 2) engagementScore = 2;
+        if (maxScroll > 75 && engagementScore < 3) engagementScore = 3;
+    }
+});
+
+// Track time on page
+let timeOnPage = 0;
+setInterval(() => {
+    timeOnPage += 1;
+    if (timeOnPage > 30 && engagementScore < 2) engagementScore = 2;
+    if (timeOnPage > 60 && engagementScore < 3) engagementScore = 3;
+}, 1000);
+
+// Show special offer for engaged users
+setTimeout(() => {
+    if (engagementScore >= 2) {
+        // Could show a special popup or discount here
+        console.log('User is engaged - could show special offer');
+    }
+}, 45000);

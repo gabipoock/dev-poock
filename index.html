@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPoock - Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with logo -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="diamond"></div>
+                </div>
+                <span class="logo-text">DevPoock</span>
+            </div>
+        </header>
+
+        <!-- Main content grid -->
+        <main class="main-grid">
+            <!-- Large left container -->
+            <div class="neon-container large-container" onclick="navigateTo('../freelas/index.html')">
+                <img src="1.png" alt="Main Feature" class="container-image">
+                <div class="hover-overlay">
+                    <span class="click-text">Clique para acessar</span>
+                </div>
+            </div>
+
+            <!-- Right side containers -->
+            <div class="right-containers">
+                <div class="neon-container small-container" onclick="navigateTo('page2.html')">
+                    <img src="2.png" alt="Feature 2" class="container-image">
+                    <div class="hover-overlay">
+                        <span class="click-text">Clique para acessar</span>
+                    </div>
+                </div>
+                <div class="neon-container small-container" onclick="navigateTo('../Ebooks/index.html')">
+                    <img src="3.png" alt="Feature 3" class="container-image">
+                    <div class="hover-overlay">
+                        <span class="click-text">Clique para acessar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom wide container -->
+            <div class="neon-container wide-container" onclick="navigateTo('https://www.instagram.com/dev_poock/')">
+                <img src="4.png" alt="Feature 4" class="container-image">
+                <div class="hover-overlay">
+                    <span class="click-text">Clique para acessar</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,3 +1,20 @@
+// Mobile menu toggle
+const mobileMenu = document.getElementById("mobileMenu")
+const navLinks = document.getElementById("navLinks")
+
+mobileMenu.addEventListener("click", () => {
+  navLinks.classList.toggle("active")
+  mobileMenu.classList.toggle("active")
+})
+
+// Close mobile menu when clicking on a link
+navLinks.addEventListener("click", (e) => {
+  if (e.target.tagName === "A") {
+    navLinks.classList.remove("active")
+    mobileMenu.classList.remove("active")
+  }
+})
+
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {

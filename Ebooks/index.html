@@ -7,33 +7,40 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav">
+ <!-- Header -->
+    <header>
+        <nav>
             <div class="logo">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-sIIFbENMJ8Fz9yzbpTLRQ4tFMHhryx.png" alt="Dev Poock Logo" class="logo-img">
+                <img src="../assets/logo1.png" alt="DevPoock Logo">
                 <span class="logo-text">DevPoock</span>
             </div>
-            <ul class="nav-menu">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Voltar ao Início</a></li>
                 <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#servicos">Serviços</a></li>
                 <li><a href="#ebooks">Ebooks</a></li>
+                <li><a href="#testimonials">Relatos</a></li>
+                <li><a href="#comprar">Comprar</a></li>
             </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </nav>
     </header>
 
     <!-- Hero Section - Motivacional -->
-    <section class="hero">
+    <section class="hero" id="sobre">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
                     <span class="badge">✨ Transforme sua carreira</span>
                     <h1 class="hero-title">
                         Domine o <span class="gradient-text">Front-End</span><br>
-                        e construa seu futuro
+                        e construa seu futuro :)
                     </h1>
                     <p class="hero-description">
-                        Pare de perder tempo com tutoriais dispersos. Nossos ebooks te guiam 
+                        Chega de tentar aprender sozinho. Meus e-books te guiam 
                         passo a passo do básico ao avançado, com projetos práticos e 
                         conhecimento real do mercado.
                     </p>
@@ -70,7 +77,7 @@
                                 </div>
                                 <div class="code-line indent">
                                     <span class="keyword">return</span> 
-                                    <span class="string">'sucesso'</span>;
+                                    <span class="string">'sucesso com a dev poock!'</span>;
                                 </div>
                                 <div class="code-line">}</div>
                             </div>
@@ -122,18 +129,18 @@
                 <!-- Ebook 1 -->
                 <div class="ebook-card available">
                     <div class="ebook-cover">
-                        <img src="/placeholder.svg?height=400&width=300" alt="Guia Front-End Parte 1">
+                        <img src="/Ebooks/ebook parte 1 dev poock.png" alt="Guia Front-End Parte 1">
                         <div class="ebook-badge">Disponível</div>
                     </div>
                     <div class="ebook-info">
-                        <h3 class="ebook-title">Guia Front-End - Parte 1</h3>
+                        <h3 class="ebook-title">Guia Front-End – Part 1 | DevPoock</h3>
                         <p class="ebook-description">
                             Construa seu futuro, uma linha de código por vez. Aprenda HTML, CSS
                             e os fundamentos do desenvolvimento web.
                         </p>
                         <div class="ebook-features">
                             <span class="feature">✓ +40 páginas</span>
-                            <span class="feature">✓ Projetos práticos</span>
+                            <span class="feature">✓ Projetos práticos iniciais</span>
                             <span class="feature">✓ Suporte vitalício</span>
                         </div>
                         <div class="ebook-price">
@@ -149,78 +156,63 @@
                 <!-- Ebook 2 -->
                 <div class="ebook-card coming-soon">
                     <div class="ebook-cover">
-                        <img src="/placeholder.svg?height=400&width=300" alt="Guia Front-End Parte 2">
+                        <img src="/Ebooks/ebook parte 2 dev poock (1).png" alt="Guia Front-End Parte 2">
                         <div class="ebook-badge coming-soon-badge">Em Breve</div>
                     </div>
                     <div class="ebook-info">
-                        <h3 class="ebook-title">Guia Front-End - Parte 2</h3>
+                        <h3 class="ebook-title">Guia Front-End – Part 2 | DevPoock</h3>
                         <p class="ebook-description">
                             Do básico à construção de um site profissional. Aprenda JavaScript, 
                             frameworks modernos e boas práticas.
                         </p>
                         <div class="ebook-features">
-                            <span class="feature">✓ 200+ páginas</span>
-                            <span class="feature">✓ 15 projetos avançados</span>
-                            <span class="feature">✓ Certificado de conclusão</span>
+                            <span class="feature">✓ +50 páginas</span>
+                            <span class="feature">✓ Projetos avançados</span>
+                            <span class="feature">✓ Suporte vitalício</span>
                         </div>
                         <div class="ebook-price">
-                            <span class="old-price">R$ 27,00</span>
-                            <span class="current-price">R$ 19,90</span>
+                            <span class="old-price">R$ xx</span>
+                            <span class="current-price">R$ xx</span>
                         </div>
                         <button class="notify-btn" onclick="notifyMe()">
-                            Notificar-me
+                            Em breve
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Bundle Offer -->
-            <div class="bundle-offer">
-                <div class="bundle-content">
-                    <h3>🔥 Oferta Especial - Combo Completo</h3>
-                    <p>Adquira os dois ebooks e ganhe 20% de desconto</p>
-                    <div class="bundle-price">
-                        <span class="bundle-old-price">R$ 37,80</span>
-                        <span class="bundle-current-price">R$ 30,24</span>
-                    </div>
-                    <button class="bundle-btn" onclick="buyBundle()">
-                        Quero o Combo Completo
-                    </button>
-                </div>
-            </div>
-        </div>
     </section>
 
     <!-- Testimonials -->
-    <section class="testimonials">
+    <section class="testimonials" id="testimonials">
         <div class="container">
             <h2 class="section-title">O que dizem nossos leitores</h2>
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-content">
-                        <p>"dfjcwalfiwabv"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <strong>Vitória Kereski</strong>
-                        <span>Full-Stack Developer</span>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"fjwafnlaw"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <strong>Pierre Canabarro</strong>
-                        <span>Front-End Developer</span>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"kdjfckjWBJ"</p>
+                        <p>"Meus parabéns de novo pelo E-book! Fiquei um pouco emocionado lendo, o material tá muuuuuito estiloso e mesmo não tendo muito conhecimento nessa parte específica da programação a leitura fluiu bem direitinho. Está bem explicado e quero parabenizar mais uma vez pela obra."</p>
                     </div>
                     <div class="testimonial-author">
                         <strong>Kauã Angelino</strong>
-                        <span>Game Developer</span>
+                        <span> - Game Developer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Esse Ebook foi escrito de maneira tão incrível, eu fiquei impressionado de verdade. Um conteúdo maravilhoso, visualmente ele é muito lindo e eu aprendi coisas que eu não fazia ideia, graças a dinâmica de leitura. Tem muitos efeitos visuais de código e referências trazidas no texto, que faz com que seja mais compreensível para quem está começando."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Pierre Canabarro</strong>
+                        <span> - Full-Stack Developer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"O e-book é muito intuitivo e completo. Trata desde a explicação de conceitos, operações, preparação de ambientes e alguns exemplos para iniciar o projeto. Achei que é o guia perfeito para quem quer começar a programar e não sabe qual seria o primeiro passo. Além do conteúdo super rico, a autora fala de uma forma muito direta com o leitor, senti que era uma amiga me guiando pelos primeiros passos."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <strong>Fernanda Schmidt</strong>
+                        <span> - Product Manager</span>
                     </div>
                 </div>
             </div>
@@ -228,21 +220,18 @@
     </section>
 
     <!-- CTA Final -->
-    <section class="final-cta">
+    <section class="final-cta" id="comprar">
         <div class="container">
             <div class="cta-content">
                 <h2>Não perca mais tempo!</h2>
-                <p>Sua carreira em desenvolvimento front-end começa agora. Invista em você mesmo e transforme seu futuro.</p>
+                <p>Sua carreira em desenvolvimento front-end começa agora. Invista em você mesmo e transforme seu futuro! <3 </p>
                 <div class="cta-buttons">
                     <button class="cta-primary" onclick="buyEbook(1)">
                         Começar Agora - R$ 17,90
                     </button>
-                    <button class="cta-secondary" onclick="buyBundle()">
-                        Combo Completo - R$ 30,24
-                    </button>
                 </div>
                 <div class="guarantee">
-                    <span>🛡️ Garantia de 30 dias ou seu dinheiro de volta</span>
+                    <span>🛡️ Suporte Vitalício</span>
                 </div>
             </div>
         </div>
@@ -253,7 +242,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-sIIFbENMJ8Fz9yzbpTLRQ4tFMHhryx.png" alt="Dev Poock Logo">
+                    <img src="/assets/logo1.png" alt="Dev Poock Logo">
                     <span>DevPoock</span>
                 </div>
                 <div class="footer-links">

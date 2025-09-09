@@ -253,71 +253,80 @@ section {
 }
 
 /* About Section */
+/* Seção Sobre */
 .about-section {
-  position: relative; /* referência para posicionar a imagem */
-  padding: 1rem 0;
+  position: relative;
+  width: 100%;
+  max-width: 100%;       /* impede a limitação de 1200px */
+  overflow: hidden;      /* evita scroll lateral */
+  background: var(--bg-primary);
+  padding: 5rem 0;
 }
 
+/* Container centralizado apenas para o texto */
+.about-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2; /* garante que o texto fique acima da imagem */
+}
+
+/* Grid para organizar o texto */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr; 
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Empurra o texto para a direita, sem colar na imagem */
+.about-text {
+  margin-left: clamp(280px, 32vw, 580px); 
+  /* começa a partir da largura da imagem */
+  max-width: 650px; /* controla largura do texto */
+}
+
+/* Imagem colada na esquerda */
 .about-image {
   position: absolute;
-  bottom: -25px;
-  left: -22rem; /* remove o padding lateral do container */
+  bottom: 0;
+  left: 0;
+  z-index: 1;
 }
 
 .about-image img {
-  width: 550px;
-  max-width: 100%;
-  border-radius: 0;
-  box-shadow: none;
+  width: clamp(280px, 30vw, 550px);
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* duas colunas */
-  gap: 3rem;
-  align-items: center;
-  position: relative; /* referência para .about-image */
-}
-
-.about-text {
-  grid-column: 2; /* força o texto a ficar só na segunda coluna */
-}
-
-.about-text h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.about-text p {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
-
-@media (max-width: 768px) {
+/* Responsividade */
+@media (max-width: 1024px) {
   .about-image {
-    display: none;
+    display: none; /* some no mobile/tablet */
   }
-}
 
-@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr; /* texto ocupa largura total */
+  }
+
   .about-text {
-    grid-column: 1 / -1; /* ocupa toda largura */
-    text-align: center; /* centraliza texto */
-    padding: 0 1rem; /* espaço lateral só pra não colar na borda */
-  }
-
-  .about-text p,
-  .about-text h2,
-  .about-text li {
-    text-align: center;
+    grid-column: 1;
+    text-align: center; /* centraliza texto quando não tem imagem */
   }
 }
+/* No mobile: texto ocupa tela toda */
+@media (max-width: 1024px) {
+  .about-text {
+    margin-left: 0;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
 
 /* Services Section */
 .services {
